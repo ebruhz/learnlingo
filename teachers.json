@@ -1,0 +1,44 @@
+{
+    "teachers": {
+        "teacher1": {
+            "name": "Maria",
+            "surname": "Kowalski",
+            "languages": [
+                "English",
+                "Polish"
+            ],
+            "levels": [
+                "A1 Beginner",
+                "A2 Elementary"
+            ],
+            "rating": 4.8,
+            "reviews": [],
+            "price_per_hour": 25,
+            "lessons_done": 1200,
+            "avatar_url": "https://i.pravatar.cc/150?img=47",
+            "lesson_info": "I enjoy helping students improve their English.",
+            "conditions": "Lessons for beginners and intermediate students.",
+            "experience": "5 years of teaching experience."
+        },
+        "teacher2": {
+            "name": "John",
+            "surname": "Smith",
+            "languages": [
+                "English",
+                "German"
+            ],
+            "levels": [
+                "B1 Intermediate",
+                "B2 Upper-Intermediate"
+            ],
+            "rating": 4.9,
+            "reviews": [],
+            "price_per_hour": 30,
+            "lessons_done": 950,
+            "avatar_url": "https://i.pravatar.cc/150?img=12",
+            "lesson_info": "I specialize in conversational English.",
+            "conditions": "Lessons for intermediate students.",
+            "experience": "7 years of teaching experience."
+        }
+    }
+}
