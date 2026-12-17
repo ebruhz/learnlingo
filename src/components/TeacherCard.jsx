@@ -1,14 +1,16 @@
+import { useState } from "react";
 import "./TeacherCard.css";
 
 function TeacherCard({
     teacher,
     isFavorite = false,
     onFavorite,
-    onReadMore,
     onBookTrial,
 }) {
+    const [isExpanded, setIsExpanded] = useState(false);
+
     return (
-        <article className="teacher-card">
+        <article className={`teacher-card ${isExpanded ? "expanded" : ""}`}>
             <div className="teacher-avatar">
                 <img
                     src={teacher.avatar_url}
@@ -44,8 +46,7 @@ function TeacherCard({
 
                 <div className="teacher-details">
                     <p>
-                        <strong>Speaks:</strong>{" "}
-                        {teacher.languages?.join(", ")}
+                        <strong>Speaks:</strong> {teacher.languages?.join(", ")}
                     </p>
 
                     <p>
@@ -57,12 +58,32 @@ function TeacherCard({
                     </p>
                 </div>
 
+                {isExpanded && (
+                    <div className="teacher-expanded">
+                        <p className="teacher-experience">{teacher.experience}</p>
+
+                        <div className="teacher-reviews">
+                            {teacher.reviews?.map((review, index) => (
+                                <div className="review-item" key={index}>
+                                    <strong>{review.reviewer_name}</strong>
+                                    <span>⭐ {review.reviewer_rating}</span>
+                                    <p>{review.comment}</p>
+                                </div>
+                            ))}
+
+                            {(!teacher.reviews || teacher.reviews.length === 0) && (
+                                <p>No reviews yet.</p>
+                            )}
+                        </div>
+                    </div>
+                )}
+
                 <button
                     type="button"
                     className="read-more-button"
-                    onClick={onReadMore}
+                    onClick={() => setIsExpanded((prev) => !prev)}
                 >
-                    Read more
+                    {isExpanded ? "Read less" : "Read more"}
                 </button>
 
                 <div className="teacher-levels">

@@ -203,3 +203,35 @@
     width: 100%;
   }
 }
+
+.teacher-expanded {
+  margin: 20px 0;
+}
+
+.teacher-experience {
+  color: #121417;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.teacher-reviews {
+  margin-top: 24px;
+}
+
+.review-item {
+  margin-bottom: 20px;
+}
+
+.review-item strong {
+  margin-right: 12px;
+}
+
+.review-item span {
+  font-size: 14px;
+}
+
+.review-item p {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
