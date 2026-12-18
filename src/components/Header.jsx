@@ -39,6 +39,7 @@ function Header() {
                     <nav className="main-nav">
                         <Link to="/">Home</Link>
                         <Link to="/teachers">Teachers</Link>
+                        {user && <Link to="/favorites">Favorites</Link>}
                     </nav>
 
                     <div className="header-actions">

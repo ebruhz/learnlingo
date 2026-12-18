@@ -1,0 +1,302 @@
+.trial-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(18, 20, 23, 0.5);
+    overflow-y: auto;
+}
+
+/* Modal */
+
+.trial-modal {
+    position: relative;
+    width: 600px;
+    height: 972px;
+    max-width: calc(100vw - 40px);
+    max-height: calc(100vh - 40px);
+    padding: 50px 64px;
+    margin: auto;
+    box-sizing: border-box;
+    overflow-y: auto;
+    border-radius: 30px;
+    background: #fff;
+    text-align: left;
+}
+
+/* Close button */
+
+.trial-close {
+    position: absolute;
+    top: 28px;
+    right: 22px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: #121417;
+    font-size: 30px;
+    line-height: 24px;
+    cursor: pointer;
+}
+
+/* Heading */
+
+.trial-modal h2 {
+    width: 100%;
+    height: 48px;
+    margin: 0 0 8px;
+    color: #121417;
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 48px;
+    letter-spacing: -0.02em;
+    text-align: left;
+}
+
+/* Description */
+
+.trial-description {
+    width: 100%;
+    height: 66px;
+    margin: 0 0 12px;
+    color: rgba(18, 20, 23, 0.8);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 22px;
+    text-align: left;
+}
+
+/* Teacher information */
+
+.trial-teacher {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    width: 100%;
+    height: 54px;
+    margin-bottom: 36px;
+}
+
+.trial-teacher img {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.trial-teacher span {
+    display: block;
+    margin-bottom: 3px;
+    color: #8a8a89;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.trial-teacher h3 {
+    margin: 0;
+    color: #121417;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Form */
+
+.trial-modal form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+/* Reason section */
+
+.reason-fieldset {
+    width: 100%;
+    padding: 0;
+    margin: 0 0 36px;
+    border: none;
+    text-align: left;
+}
+
+.reason-fieldset legend {
+    width: 100%;
+    height: 64px;
+    padding: 0;
+    margin-bottom: 18px;
+    color: #121417;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 32px;
+    text-align: left;
+}
+
+.reason-options {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.reason-option {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    min-height: 24px;
+    color: #121417;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 22px;
+    cursor: pointer;
+}
+
+/* Custom radio - Figma: 20x20 */
+
+.trial-modal .reason-option input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    display: grid;
+    place-content: center;
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    max-width: 20px;
+    flex: 0 0 20px;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    border: 2px solid #d1d1d1;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.trial-modal .reason-option input[type="radio"]:checked {
+    border-color: #F4C550;
+}
+
+.trial-modal .reason-option input[type="radio"]:checked::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #F4C550;
+}
+
+.trial-modal .reason-option input[type="radio"]:focus-visible {
+    outline: 2px solid rgba(244, 197, 80, 0.3);
+    outline-offset: 3px;
+}
+
+/* Input fields */
+
+.trial-inputs {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 18px;
+}
+
+.trial-inputs input {
+    width: 100%;
+    height: 54px;
+    padding: 16px 18px;
+    box-sizing: border-box;
+    border: 1px solid rgba(18, 20, 23, 0.1);
+    border-radius: 12px;
+    outline: none;
+    color: #121417;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.trial-inputs input:focus {
+    border-color: #f4c550;
+}
+
+.trial-inputs input::placeholder {
+    color: #121417;
+    opacity: 1;
+}
+
+/* Errors */
+
+.form-error {
+    display: block;
+    margin-top: -12px;
+    color: #e74c3c;
+    font-size: 12px;
+}
+
+/* Book button */
+
+.trial-submit {
+    width: 100%;
+    height: 48px;
+    margin-top: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+    background: #F4C550;
+    color: #121417;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 250ms ease;
+}
+
+.trial-submit:hover {
+    background: #F4C550;
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+    .trial-modal {
+        width: 100%;
+        height: auto;
+        max-height: calc(100vh - 40px);
+        padding: 48px 24px 32px;
+        border-radius: 24px;
+    }
+
+    .trial-modal h2 {
+        height: auto;
+        font-size: 30px;
+        line-height: 38px;
+    }
+
+    .trial-description {
+        height: auto;
+    }
+
+    .reason-fieldset legend {
+        height: auto;
+        font-size: 21px;
+        line-height: 28px;
+    }
+
+    .reason-option {
+        font-size: 14px;
+    }
+}
+
+/* Elegant modal scrollbar */
+/* Hide scrollbar but keep scrolling */
+
+.trial-modal {
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.trial-modal::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import TeacherCard from "../components/TeacherCard";
+import TrialLessonModal from "../components/TrialLessonModal";
 import { getAllTeachers } from "../services/teacherService";
 import {
     getFavorites,
@@ -16,6 +17,7 @@ function TeachersPage() {
     const [selectedLanguage, setSelectedLanguage] = useState("");
     const [selectedLevel, setSelectedLevel] = useState("");
     const [selectedPrice, setSelectedPrice] = useState("");
+    const [selectedTeacher, setSelectedTeacher] = useState(null);
 
     useEffect(() => {
         async function fetchTeachers() {
@@ -76,6 +78,10 @@ function TeachersPage() {
         }
 
         setFavorites(updatedFavorites);
+    }
+
+    function handleBookTrial(teacher) {
+        setSelectedTeacher(teacher);
     }
 
     return (
@@ -163,6 +169,7 @@ function TeachersPage() {
                         teacher={teacher}
                         isFavorite={favorites.includes(teacher.id)}
                         onFavorite={() => handleFavorite(teacher.id)}
+                        onBookTrial={() => handleBookTrial(teacher)}
                     />
                 ))}
             </section>
@@ -175,6 +182,13 @@ function TeachersPage() {
                 >
                     Load more
                 </button>
+            )}
+
+            {selectedTeacher && (
+                <TrialLessonModal
+                    teacher={selectedTeacher}
+                    onClose={() => setSelectedTeacher(null)}
+                />
             )}
         </main>
     );
