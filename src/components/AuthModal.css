@@ -1,0 +1,75 @@
+.auth-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 20, 23, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.auth-modal {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    padding: 40px;
+    background: #fff;
+    border-radius: 30px;
+}
+
+.auth-close {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    border: none;
+    background: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.auth-modal h2 {
+    font-size: 32px;
+    margin-bottom: 16px;
+}
+
+.auth-modal > p {
+    color: #8a8a89;
+    margin-bottom: 24px;
+}
+
+.auth-modal form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.auth-modal input {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #dcdcdc;
+    border-radius: 12px;
+    font-size: 16px;
+}
+
+.auth-submit {
+    padding: 16px;
+    border: none;
+    border-radius: 30px;
+    background: #f4c550;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.auth-switch {
+    display: block;
+    margin: 20px auto 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.auth-error {
+    color: #e74c3c;
+    font-size: 14px;
+}

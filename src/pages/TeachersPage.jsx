@@ -1,9 +1,6 @@
 import { useEffect, useState } from "react";
 import TeacherCard from "../components/TeacherCard";
-import {
-    getTeachers,
-    getAllTeachers,
-} from "../services/teacherService";
+import { getAllTeachers } from "../services/teacherService";
 import {
     getFavorites,
     toggleFavorite,
@@ -11,30 +8,20 @@ import {
 import "./TeachersPage.css";
 
 function TeachersPage() {
-    const [teachers, setTeachers] = useState([]);
     const [allTeachers, setAllTeachers] = useState([]);
-    const [lastKey, setLastKey] = useState(null);
     const [loading, setLoading] = useState(true);
-    const [loadingMore, setLoadingMore] = useState(false);
-    const [hasMore, setHasMore] = useState(true);
     const [favorites, setFavorites] = useState(() => getFavorites());
+    const [visibleCount, setVisibleCount] = useState(4);
 
     const [selectedLanguage, setSelectedLanguage] = useState("");
     const [selectedLevel, setSelectedLevel] = useState("");
     const [selectedPrice, setSelectedPrice] = useState("");
 
     useEffect(() => {
-        async function fetchInitialTeachers() {
+        async function fetchTeachers() {
             try {
-                const [pageData, allData] = await Promise.all([
-                    getTeachers(),
-                    getAllTeachers(),
-                ]);
-
-                setTeachers(pageData.teachers);
-                setAllTeachers(allData);
-                setLastKey(pageData.lastKey);
-                setHasMore(pageData.lastKey !== null);
+                const data = await getAllTeachers();
+                setAllTeachers(data);
             } catch (error) {
                 console.error("Failed to load teachers:", error);
             } finally {
@@ -42,30 +29,8 @@ function TeachersPage() {
             }
         }
 
-        fetchInitialTeachers();
+        fetchTeachers();
     }, []);
-
-    async function handleLoadMore() {
-        if (lastKey === null || loadingMore) return;
-
-        setLoadingMore(true);
-
-        try {
-            const data = await getTeachers(lastKey);
-
-            setTeachers((prevTeachers) => [
-                ...prevTeachers,
-                ...data.teachers,
-            ]);
-
-            setLastKey(data.lastKey);
-            setHasMore(data.lastKey !== null);
-        } catch (error) {
-            console.error("Failed to load more teachers:", error);
-        } finally {
-            setLoadingMore(false);
-        }
-    }
 
     const languages = [
         ...new Set(
@@ -79,7 +44,7 @@ function TeachersPage() {
         ),
     ];
 
-    const filteredTeachers = teachers.filter((teacher) => {
+    const filteredTeachers = allTeachers.filter((teacher) => {
         const matchesLanguage =
             !selectedLanguage ||
             teacher.languages.includes(selectedLanguage);
@@ -94,6 +59,13 @@ function TeachersPage() {
 
         return matchesLanguage && matchesLevel && matchesPrice;
     });
+
+    const visibleTeachers = filteredTeachers.slice(0, visibleCount);
+
+    function handleFilterChange(setFilter, value) {
+        setFilter(value);
+        setVisibleCount(4);
+    }
 
     function handleFavorite(teacherId) {
         const updatedFavorites = toggleFavorite(teacherId);
@@ -115,7 +87,12 @@ function TeachersPage() {
                     <span>Languages</span>
                     <select
                         value={selectedLanguage}
-                        onChange={(e) => setSelectedLanguage(e.target.value)}
+                        onChange={(e) =>
+                            handleFilterChange(
+                                setSelectedLanguage,
+                                e.target.value
+                            )
+                        }
                     >
                         <option value="">All languages</option>
                         {languages.map((language) => (
@@ -130,7 +107,12 @@ function TeachersPage() {
                     <span>Level of knowledge</span>
                     <select
                         value={selectedLevel}
-                        onChange={(e) => setSelectedLevel(e.target.value)}
+                        onChange={(e) =>
+                            handleFilterChange(
+                                setSelectedLevel,
+                                e.target.value
+                            )
+                        }
                     >
                         <option value="">All levels</option>
                         {levels.map((level) => (
@@ -145,7 +127,12 @@ function TeachersPage() {
                     <span>Price</span>
                     <select
                         value={selectedPrice}
-                        onChange={(e) => setSelectedPrice(e.target.value)}
+                        onChange={(e) =>
+                            handleFilterChange(
+                                setSelectedPrice,
+                                e.target.value
+                            )
+                        }
                     >
                         <option value="">Any price</option>
                         <option value="10">Up to $10</option>
@@ -159,18 +146,18 @@ function TeachersPage() {
 
             {loading && <p>Loading teachers...</p>}
 
-            {!loading && teachers.length === 0 && (
+            {!loading && allTeachers.length === 0 && (
                 <p>No teachers found.</p>
             )}
 
-            {!loading && filteredTeachers.length === 0 && teachers.length > 0 && (
+            {!loading && filteredTeachers.length === 0 && allTeachers.length > 0 && (
                 <p className="no-teachers-message">
                     No teachers match your filters.
                 </p>
             )}
 
             <section className="teachers-list">
-                {filteredTeachers.map((teacher) => (
+                {visibleTeachers.map((teacher) => (
                     <TeacherCard
                         key={teacher.id}
                         teacher={teacher}
@@ -180,14 +167,13 @@ function TeachersPage() {
                 ))}
             </section>
 
-            {hasMore && !loading && (
+            {visibleCount < filteredTeachers.length && !loading && (
                 <button
                     type="button"
                     className="load-more-button"
-                    onClick={handleLoadMore}
-                    disabled={loadingMore}
+                    onClick={() => setVisibleCount((prev) => prev + 4)}
                 >
-                    {loadingMore ? "Loading..." : "Load more"}
+                    Load more
                 </button>
             )}
         </main>
