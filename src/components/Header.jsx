@@ -44,12 +44,18 @@ function Header() {
 
                     <div className="header-actions">
                         {user ? (
-                            <button
-                                className="login-button"
-                                onClick={handleLogout}
-                            >
-                                Log out
-                            </button>
+                            <div className="user-actions">
+                                <span className="user-name">
+                                    {user.displayName || user.email}
+                                </span>
+
+                                <button
+                                    className="login-button"
+                                    onClick={handleLogout}
+                                >
+                                    Log out
+                                </button>
+                            </div>
                         ) : (
                             <>
                                 <button

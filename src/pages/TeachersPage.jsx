@@ -7,6 +7,8 @@ import {
     toggleFavorite,
 } from "../services/favoritesService";
 import "./TeachersPage.css";
+import { useAuth } from "../context/AuthContext";
+import AuthModal from "../components/AuthModal";
 
 function TeachersPage() {
     const [allTeachers, setAllTeachers] = useState([]);
@@ -18,6 +20,8 @@ function TeachersPage() {
     const [selectedLevel, setSelectedLevel] = useState("");
     const [selectedPrice, setSelectedPrice] = useState("");
     const [selectedTeacher, setSelectedTeacher] = useState(null);
+    const { user } = useAuth();
+    const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
 
     useEffect(() => {
         async function fetchTeachers() {
@@ -70,14 +74,16 @@ function TeachersPage() {
     }
 
     function handleFavorite(teacherId) {
-        const updatedFavorites = toggleFavorite(teacherId);
-
-        if (updatedFavorites === null) {
-            alert("Please log in to add teachers to your favorites.");
+        if (!user) {
+            setIsAuthModalOpen(true);
             return;
         }
 
-        setFavorites(updatedFavorites);
+        const updatedFavorites = toggleFavorite(teacherId);
+
+        if (updatedFavorites !== null) {
+            setFavorites(updatedFavorites);
+        }
     }
 
     function handleBookTrial(teacher) {
@@ -188,6 +194,12 @@ function TeachersPage() {
                 <TrialLessonModal
                     teacher={selectedTeacher}
                     onClose={() => setSelectedTeacher(null)}
+                />
+            )}
+            {isAuthModalOpen && (
+                <AuthModal
+                    initialMode="login"
+                    onClose={() => setIsAuthModalOpen(false)}
                 />
             )}
         </main>

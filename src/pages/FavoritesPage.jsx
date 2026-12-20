@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import TeacherCard from "../components/TeacherCard";
+import TrialLessonModal from "../components/TrialLessonModal";
 import { getAllTeachers } from "../services/teacherService";
 import {
     getFavorites,
     toggleFavorite,
 } from "../services/favoritesService";
+import AuthModal from "../components/AuthModal";
 
 function FavoritesPage() {
     const { user, loading: authLoading } = useAuth();
@@ -13,6 +15,8 @@ function FavoritesPage() {
     const [teachers, setTeachers] = useState([]);
     const [favorites, setFavorites] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [selectedTeacher, setSelectedTeacher] = useState(null);
+    const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
 
     useEffect(() => {
         async function fetchFavorites() {
@@ -49,6 +53,10 @@ function FavoritesPage() {
         }
     }
 
+    function handleBookTrial(teacher) {
+        setSelectedTeacher(teacher);
+    }
+
     const favoriteTeachers = teachers.filter((teacher) =>
         favorites.includes(teacher.id)
     );
@@ -62,10 +70,24 @@ function FavoritesPage() {
             <main className="favorites-page">
                 <h1>Favorites</h1>
                 <p>Please log in to see your favorite teachers.</p>
+
+                <button
+                    type="button"
+                    className="login-button"
+                    onClick={() => setIsAuthModalOpen(true)}
+                >
+                    Log in
+                </button>
+
+                {isAuthModalOpen && (
+                    <AuthModal
+                        initialMode="login"
+                        onClose={() => setIsAuthModalOpen(false)}
+                    />
+                )}
             </main>
         );
     }
-
     return (
         <main className="favorites-page">
             <h1>Favorites</h1>
@@ -80,9 +102,17 @@ function FavoritesPage() {
                             teacher={teacher}
                             isFavorite={true}
                             onFavorite={() => handleFavorite(teacher.id)}
+                            onBookTrial={() => handleBookTrial(teacher)}
                         />
                     ))}
                 </section>
+            )}
+
+            {selectedTeacher && (
+                <TrialLessonModal
+                    teacher={selectedTeacher}
+                    onClose={() => setSelectedTeacher(null)}
+                />
             )}
         </main>
     );

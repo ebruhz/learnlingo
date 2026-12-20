@@ -3,12 +3,23 @@ import {
     signInWithEmailAndPassword,
     signOut,
     onAuthStateChanged,
+    updateProfile,
 } from "firebase/auth";
 
 import { auth } from "../firebase/firebase";
 
-export function registerUser(email, password) {
-    return createUserWithEmailAndPassword(auth, email, password);
+export async function registerUser(name, email, password) {
+    const userCredential = await createUserWithEmailAndPassword(
+        auth,
+        email,
+        password
+    );
+
+    await updateProfile(userCredential.user, {
+        displayName: name,
+    });
+
+    return userCredential;
 }
 
 export function loginUser(email, password) {

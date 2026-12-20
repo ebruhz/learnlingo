@@ -1,13 +1,28 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { registerUser, loginUser } from "../services/authService";
 import "./AuthModal.css";
 
-function AuthModal({ onClose }) {
-    const [isRegister, setIsRegister] = useState(false);
+function AuthModal({ onClose, initialMode = "login" }) {
+    const [isRegister, setIsRegister] = useState(initialMode === "register");
+    const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
+
+    useEffect(() => {
+        function handleKeyDown(event) {
+            if (event.key === "Escape") {
+                onClose();
+            }
+        }
+
+        document.addEventListener("keydown", handleKeyDown);
+
+        return () => {
+            document.removeEventListener("keydown", handleKeyDown);
+        };
+    }, [onClose]);
 
     async function handleSubmit(e) {
         e.preventDefault();
@@ -16,14 +31,23 @@ function AuthModal({ onClose }) {
 
         try {
             if (isRegister) {
-                await registerUser(email, password);
+                await registerUser(name, email, password);
             } else {
                 await loginUser(email, password);
             }
 
             onClose();
         } catch (error) {
-            setError(error.message);
+            const messages = {
+                "auth/email-already-in-use": "This email is already registered.",
+                "auth/invalid-email": "Please enter a valid email.",
+                "auth/invalid-credential": "Incorrect email or password.",
+                "auth/weak-password": "Password must contain at least 6 characters.",
+                "auth/user-not-found": "No account found with this email.",
+                "auth/wrong-password": "Incorrect password.",
+            };
+
+            setError(messages[error.code] || "Something went wrong. Please try again.");
         } finally {
             setLoading(false);
         }
@@ -39,6 +63,7 @@ function AuthModal({ onClose }) {
                     type="button"
                     className="auth-close"
                     onClick={onClose}
+                    aria-label="Close modal"
                 >
                     &times;
                 </button>
@@ -47,11 +72,25 @@ function AuthModal({ onClose }) {
 
                 <p>
                     {isRegister
-                        ? "Create an account to start learning languages."
-                        : "Welcome back! Please enter your details."}
+                        ? "Thank you for your interest in our platform! Please provide your information."
+                        : "Welcome back! Please enter your credentials to access your account."}
                 </p>
 
                 <form onSubmit={handleSubmit}>
+                    {isRegister && (
+                        <>
+                            <label htmlFor="auth-name">Name</label>
+                            <input
+                                id="auth-name"
+                                type="text"
+                                placeholder="Name"
+                                value={name}
+                                onChange={(e) => setName(e.target.value)}
+                                required
+                            />
+                        </>
+                    )}
+
                     <label htmlFor="auth-email">Email</label>
                     <input
                         id="auth-email"
