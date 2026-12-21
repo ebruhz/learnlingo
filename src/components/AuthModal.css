@@ -73,3 +73,10 @@
     color: #e74c3c;
     font-size: 14px;
 }
+
+.auth-success {
+    color: #2e7d32;
+    font-size: 14px;
+    line-height: 20px;
+    margin-top: 12px;
+}
