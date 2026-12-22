@@ -191,3 +191,86 @@
         font-size: 12px;
     }
 }
+
+
+.user-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border: 1px solid #f4c550;
+    border-radius: 50%;
+    background: #fff5d8;
+    color: #121417;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.user-name {
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #121417;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.logout-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 42px;
+    padding: 0 16px;
+    border: 1px solid #f4c550;
+    border-radius: 12px;
+    background: #fff8e7;
+    color: #121417;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 200ms ease, transform 200ms ease;
+}
+
+.logout-button:hover {
+    background: #f4c550;
+    transform: translateY(-1px);
+}
+
+.logout-icon {
+    font-size: 18px;
+    line-height: 1;
+}
+
+@media (max-width: 600px) {
+    .user-actions {
+        gap: 6px;
+    }
+
+    .user-avatar {
+        width: 30px;
+        height: 30px;
+        font-size: 13px;
+    }
+
+    .user-name {
+        max-width: 75px;
+        font-size: 12px;
+    }
+
+    .logout-button {
+        min-height: 34px;
+        padding: 0 9px;
+        gap: 4px;
+        font-size: 12px;
+    }
+}

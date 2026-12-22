@@ -28,6 +28,9 @@ function Header() {
         }
     }
 
+    const userName = user?.displayName || user?.email || "User";
+    const userInitial = userName.charAt(0).toUpperCase();
+
     return (
         <>
             <header className="site-header">
@@ -37,18 +40,29 @@ function Header() {
                         <span>LearnLingo</span>
                     </Link>
 
+                    <nav className="main-nav">
+                        <Link to="/">Home</Link>
+                        <Link to="/teachers">Teachers</Link>
+                        {user && <Link to="/favorites">Favorites</Link>}
+                    </nav>
+
                     <div className="header-actions">
                         {user ? (
                             <div className="user-actions">
-                                <span className="user-name">
-                                    {user.displayName || user.email}
+                                <div className="user-avatar">
+                                    {userInitial}
+                                </div>
+
+                                <span className="user-name" title={userName}>
+                                    {userName}
                                 </span>
 
                                 <button
                                     type="button"
-                                    className="login-button"
+                                    className="logout-button"
                                     onClick={handleLogout}
                                 >
+                                    <span className="logout-icon">↗</span>
                                     Log out
                                 </button>
                             </div>
@@ -73,12 +87,6 @@ function Header() {
                             </>
                         )}
                     </div>
-
-                    <nav className="main-nav">
-                        <Link to="/">Home</Link>
-                        <Link to="/teachers">Teachers</Link>
-                        {user && <Link to="/favorites">Favorites</Link>}
-                    </nav>
                 </div>
             </header>
 
