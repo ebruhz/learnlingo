@@ -1,4 +1,6 @@
+
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
@@ -7,23 +9,25 @@ import { registerUser, loginUser } from "../services/authService";
 import "./AuthModal.css";
 
 function AuthModal({ onClose, initialMode = "login" }) {
-    const [isRegister, setIsRegister] = useState(initialMode === "register");
+    const navigate = useNavigate();
+
+    const [isRegister, setIsRegister] = useState(
+        initialMode === "register"
+    );
     const [authError, setAuthError] = useState("");
-    const [successMessage, setSuccessMessage] = useState("");
     const [loading, setLoading] = useState(false);
 
     const schema = yup.object({
         name: isRegister
             ? yup.string().trim().required("Name is required.")
             : yup.string(),
+
         email: yup
             .string()
             .trim()
-            .required("Email is required.")
-            .matches(
-                /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-                "Please enter a valid email."
-            ),
+            .email("Please enter a valid email.")
+            .required("Email is required."),
+
         password: yup
             .string()
             .required("Password is required.")
@@ -60,7 +64,6 @@ function AuthModal({ onClose, initialMode = "login" }) {
 
     async function onSubmit(data) {
         setAuthError("");
-        setSuccessMessage("");
         setLoading(true);
 
         try {
@@ -70,30 +73,37 @@ function AuthModal({ onClose, initialMode = "login" }) {
                     data.email.trim(),
                     data.password
                 );
-
-                setSuccessMessage(
-                    "Registration successful! Please check your email and verify your account before logging in."
-                );
             } else {
-                await loginUser(data.email.trim(), data.password);
-                onClose();
+                await loginUser(
+                    data.email.trim(),
+                    data.password
+                );
             }
+
+            onClose();
+            navigate("/");
         } catch (error) {
             const messages = {
                 "auth/email-already-in-use":
                     "This email is already registered.",
+
                 "auth/invalid-email":
                     "Please enter a valid email.",
+
                 "auth/invalid-credential":
                     "Incorrect email or password.",
+
                 "auth/weak-password":
                     "Password must contain at least 6 characters.",
+
                 "auth/user-not-found":
                     "No account found with this email.",
+
                 "auth/wrong-password":
                     "Incorrect password.",
-                "auth/email-not-verified":
-                    "Please verify your email address before logging in.",
+
+                "auth/too-many-requests":
+                    "Too many attempts. Please try again later.",
             };
 
             setAuthError(
@@ -108,7 +118,6 @@ function AuthModal({ onClose, initialMode = "login" }) {
     function handleModeChange() {
         setIsRegister((prev) => !prev);
         setAuthError("");
-        setSuccessMessage("");
         clearErrors();
     }
 
@@ -116,7 +125,7 @@ function AuthModal({ onClose, initialMode = "login" }) {
         <div className="auth-backdrop" onClick={onClose}>
             <div
                 className="auth-modal"
-                onClick={(e) => e.stopPropagation()}
+                onClick={(event) => event.stopPropagation()}
             >
                 <button
                     type="button"
@@ -139,12 +148,15 @@ function AuthModal({ onClose, initialMode = "login" }) {
                     {isRegister && (
                         <>
                             <label htmlFor="auth-name">Name</label>
+
                             <input
                                 id="auth-name"
                                 type="text"
                                 placeholder="Name"
+                                autoComplete="name"
                                 {...register("name")}
                             />
+
                             {errors.name && (
                                 <p className="auth-error">
                                     {errors.name.message}
@@ -154,12 +166,15 @@ function AuthModal({ onClose, initialMode = "login" }) {
                     )}
 
                     <label htmlFor="auth-email">Email</label>
+
                     <input
                         id="auth-email"
                         type="email"
                         placeholder="Email"
+                        autoComplete="email"
                         {...register("email")}
                     />
+
                     {errors.email && (
                         <p className="auth-error">
                             {errors.email.message}
@@ -167,12 +182,17 @@ function AuthModal({ onClose, initialMode = "login" }) {
                     )}
 
                     <label htmlFor="auth-password">Password</label>
+
                     <input
                         id="auth-password"
                         type="password"
                         placeholder="Password"
+                        autoComplete={
+                            isRegister ? "new-password" : "current-password"
+                        }
                         {...register("password")}
                     />
+
                     {errors.password && (
                         <p className="auth-error">
                             {errors.password.message}
@@ -181,10 +201,6 @@ function AuthModal({ onClose, initialMode = "login" }) {
 
                     {authError && (
                         <p className="auth-error">{authError}</p>
-                    )}
-
-                    {successMessage && (
-                        <p className="auth-success">{successMessage}</p>
                     )}
 
                     <button
