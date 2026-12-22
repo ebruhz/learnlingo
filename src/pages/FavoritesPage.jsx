@@ -1,13 +1,15 @@
+
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import TeacherCard from "../components/TeacherCard";
 import TrialLessonModal from "../components/TrialLessonModal";
+import AuthModal from "../components/AuthModal";
 import { getAllTeachers } from "../services/teacherService";
 import {
     getFavorites,
     toggleFavorite,
 } from "../services/favoritesService";
-import AuthModal from "../components/AuthModal";
+import "./FavoritesPage.css";
 
 function FavoritesPage() {
     const { user, loading: authLoading } = useAuth();
@@ -88,6 +90,7 @@ function FavoritesPage() {
             </main>
         );
     }
+
     return (
         <main className="favorites-page">
             <h1>Favorites</h1>

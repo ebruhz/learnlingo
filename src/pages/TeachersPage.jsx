@@ -1,33 +1,45 @@
 import { useEffect, useState } from "react";
+import { useAuth } from "../context/AuthContext";
 import TeacherCard from "../components/TeacherCard";
 import TrialLessonModal from "../components/TrialLessonModal";
-import { getAllTeachers } from "../services/teacherService";
+import AuthModal from "../components/AuthModal";
+import {
+    getTeachers,
+    getAllTeachers,
+} from "../services/teacherService";
 import {
     getFavorites,
     toggleFavorite,
 } from "../services/favoritesService";
 import "./TeachersPage.css";
-import { useAuth } from "../context/AuthContext";
-import AuthModal from "../components/AuthModal";
 
 function TeachersPage() {
+    const { user } = useAuth();
+
     const [allTeachers, setAllTeachers] = useState([]);
+    const [lastKey, setLastKey] = useState(null);
+
     const [loading, setLoading] = useState(true);
+    const [loadingMore, setLoadingMore] = useState(false);
+    const [filterLoading, setFilterLoading] = useState(false);
+    const [allTeachersLoaded, setAllTeachersLoaded] = useState(false);
+
     const [favorites, setFavorites] = useState(() => getFavorites());
-    const [visibleCount, setVisibleCount] = useState(4);
 
     const [selectedLanguage, setSelectedLanguage] = useState("");
     const [selectedLevel, setSelectedLevel] = useState("");
     const [selectedPrice, setSelectedPrice] = useState("");
+
     const [selectedTeacher, setSelectedTeacher] = useState(null);
-    const { user } = useAuth();
     const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
 
     useEffect(() => {
         async function fetchTeachers() {
             try {
-                const data = await getAllTeachers();
-                setAllTeachers(data);
+                const data = await getTeachers();
+
+                setAllTeachers(data.teachers);
+                setLastKey(data.lastKey);
             } catch (error) {
                 console.error("Failed to load teachers:", error);
             } finally {
@@ -37,6 +49,10 @@ function TeachersPage() {
 
         fetchTeachers();
     }, []);
+
+    useEffect(() => {
+        setFavorites(getFavorites());
+    }, [user]);
 
     const languages = [
         ...new Set(
@@ -66,11 +82,45 @@ function TeachersPage() {
         return matchesLanguage && matchesLevel && matchesPrice;
     });
 
-    const visibleTeachers = filteredTeachers.slice(0, visibleCount);
-
-    function handleFilterChange(setFilter, value) {
+    async function handleFilterChange(setFilter, value) {
         setFilter(value);
-        setVisibleCount(4);
+
+        if (allTeachersLoaded) return;
+
+        setFilterLoading(true);
+
+        try {
+            const data = await getAllTeachers();
+
+            setAllTeachers(data);
+            setAllTeachersLoaded(true);
+            setLastKey(null);
+        } catch (error) {
+            console.error("Failed to load teachers for filtering:", error);
+        } finally {
+            setFilterLoading(false);
+        }
+    }
+
+    async function handleLoadMore() {
+        if (lastKey === null || loadingMore || filterLoading) return;
+
+        setLoadingMore(true);
+
+        try {
+            const data = await getTeachers(lastKey);
+
+            setAllTeachers((prev) => [
+                ...prev,
+                ...data.teachers,
+            ]);
+
+            setLastKey(data.lastKey);
+        } catch (error) {
+            console.error("Failed to load more teachers:", error);
+        } finally {
+            setLoadingMore(false);
+        }
     }
 
     function handleFavorite(teacherId) {
@@ -107,6 +157,7 @@ function TeachersPage() {
                         }
                     >
                         <option value="">All languages</option>
+
                         {languages.map((language) => (
                             <option key={language} value={language}>
                                 {language}
@@ -127,6 +178,7 @@ function TeachersPage() {
                         }
                     >
                         <option value="">All levels</option>
+
                         {levels.map((level) => (
                             <option key={level} value={level}>
                                 {level}
@@ -156,20 +208,25 @@ function TeachersPage() {
                 </label>
             </div>
 
+            {filterLoading && <p>Loading teachers...</p>}
+
             {loading && <p>Loading teachers...</p>}
 
             {!loading && allTeachers.length === 0 && (
                 <p>No teachers found.</p>
             )}
 
-            {!loading && filteredTeachers.length === 0 && allTeachers.length > 0 && (
-                <p className="no-teachers-message">
-                    No teachers match your filters.
-                </p>
-            )}
+            {!loading &&
+                !filterLoading &&
+                filteredTeachers.length === 0 &&
+                allTeachers.length > 0 && (
+                    <p className="no-teachers-message">
+                        No teachers match your filters.
+                    </p>
+                )}
 
             <section className="teachers-list">
-                {visibleTeachers.map((teacher) => (
+                {filteredTeachers.map((teacher) => (
                     <TeacherCard
                         key={teacher.id}
                         teacher={teacher}
@@ -180,13 +237,14 @@ function TeachersPage() {
                 ))}
             </section>
 
-            {visibleCount < filteredTeachers.length && !loading && (
+            {lastKey !== null && !loading && !filterLoading && (
                 <button
                     type="button"
                     className="load-more-button"
-                    onClick={() => setVisibleCount((prev) => prev + 4)}
+                    onClick={handleLoadMore}
+                    disabled={loadingMore}
                 >
-                    Load more
+                    {loadingMore ? "Loading..." : "Load more"}
                 </button>
             )}
 
@@ -196,6 +254,7 @@ function TeachersPage() {
                     onClose={() => setSelectedTeacher(null)}
                 />
             )}
+
             {isAuthModalOpen && (
                 <AuthModal
                     initialMode="login"

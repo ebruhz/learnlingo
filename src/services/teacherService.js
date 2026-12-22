@@ -1,63 +1,82 @@
-import { ref, get } from "firebase/database";
+
+import {
+    ref,
+    get,
+    query,
+    orderByKey,
+    limitToFirst,
+    startAfter,
+} from "firebase/database";
+
 import { database } from "../firebase/firebase";
 
 const TEACHERS_PER_PAGE = 4;
 
 function normalizeArray(value) {
     if (Array.isArray(value)) return value;
+
     if (value && typeof value === "object") {
         return Object.values(value);
     }
+
     return [];
 }
 
-export async function getTeachers(lastIndex = 0) {
-    const teachersRef = ref(database);
-    const snapshot = await get(teachersRef);
+function normalizeTeacher(teacher, key) {
+    return {
+        ...teacher,
+        id: Number.isNaN(Number(key)) ? key : Number(key),
+        languages: normalizeArray(teacher.languages),
+        levels: normalizeArray(teacher.levels),
+        conditions: normalizeArray(teacher.conditions),
+        reviews: normalizeArray(teacher.reviews),
+    };
+}
+
+export async function getTeachers(lastKey = null) {
+    const teachersRef = ref(database, "teachers");
+
+    const teachersQuery = query(
+        teachersRef,
+        orderByKey(),
+        ...(lastKey !== null ? [startAfter(String(lastKey))] : []),
+        limitToFirst(TEACHERS_PER_PAGE + 1)
+    );
+
+    const snapshot = await get(teachersQuery);
 
     if (!snapshot.exists()) {
         return { teachers: [], lastKey: null };
     }
 
-    const data = snapshot.val();
-    const allTeachers = Object.values(data).map((teacher, index) => ({
-        ...teacher,
-        id: index,
-        languages: normalizeArray(teacher.languages),
-        levels: normalizeArray(teacher.levels),
-        conditions: normalizeArray(teacher.conditions),
-        reviews: normalizeArray(teacher.reviews),
-    }));
+    const allTeachers = [];
 
-    const teachers = allTeachers.slice(
-        lastIndex,
-        lastIndex + TEACHERS_PER_PAGE
-    );
+    snapshot.forEach((childSnapshot) => {
+        allTeachers.push(
+            normalizeTeacher(childSnapshot.val(), childSnapshot.key)
+        );
+    });
 
-    const nextIndex = lastIndex + teachers.length;
+    const hasMore = allTeachers.length > TEACHERS_PER_PAGE;
+    const teachers = allTeachers.slice(0, TEACHERS_PER_PAGE);
 
     return {
         teachers,
-        lastKey: nextIndex < allTeachers.length ? nextIndex : null,
+        lastKey: hasMore
+            ? String(teachers[teachers.length - 1].id)
+            : null,
     };
-
-
 }
 
 export async function getAllTeachers() {
-    const teachersRef = ref(database);
+    const teachersRef = ref(database, "teachers");
     const snapshot = await get(teachersRef);
 
     if (!snapshot.exists()) return [];
 
     const data = snapshot.val();
 
-    return Object.values(data).map((teacher, index) => ({
-        ...teacher,
-        id: index,
-        languages: normalizeArray(teacher.languages),
-        levels: normalizeArray(teacher.levels),
-        conditions: normalizeArray(teacher.conditions),
-        reviews: normalizeArray(teacher.reviews),
-    }));
+    return Object.entries(data).map(([key, teacher]) =>
+        normalizeTeacher(teacher, key)
+    );
 }

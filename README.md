@@ -1,17 +1,78 @@
-# React + Vite
+# LearnLingo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+LearnLingo is a language learning platform that helps users find and connect with language tutors.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Browse language teachers.
+- Filter teachers by language, student level, and hourly price.
+- Load teachers with pagination.
+- Register and log in using Firebase Authentication.
+- Add and remove teachers from favorites.
+- View favorite teachers.
+- Read teacher information and student reviews.
+- Book trial lessons through a validated form.
+- Save trial lesson requests to Firebase Realtime Database.
 
-## React Compiler
+## Technologies
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- Vite
+- React Router
+- Firebase Authentication
+- Firebase Realtime Database
+- React Hook Form
+- Yup
+- CSS
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-# learnlingo
+Clone the repository:
+
+```bash
+git clone https://github.com/ebruhz/learnlingo.git
+```
+
+Navigate to the project folder:
+
+```bash
+cd learnlingo
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Create a `.env` file in the project root and add your Firebase configuration:
+
+```env
+VITE_FIREBASE_API_KEY=your_api_key
+VITE_FIREBASE_AUTH_DOMAIN=your_auth_domain
+VITE_FIREBASE_DATABASE_URL=your_database_url
+VITE_FIREBASE_PROJECT_ID=your_project_id
+VITE_FIREBASE_STORAGE_BUCKET=your_storage_bucket
+VITE_FIREBASE_MESSAGING_SENDER_ID=your_messaging_sender_id
+VITE_FIREBASE_APP_ID=your_app_id
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+## Project Links
+
+- GitHub Repository: https://github.com/ebruhz/learnlingo
+- Figma Design: Add the Figma design link here.
+- Technical Task: https://docs.google.com/document/d/1Nx8eEc3_2aFd9eedrGW-WxQBF1IQLXp-THqyOdEPLdc/edit?tab=t.0
+
+## Deployment
+
+Deployment link: To be added.
+
+## Author
+
+Developed as part of the GoIT Full Stack Developer course.

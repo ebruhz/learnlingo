@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import "./TeacherCard.css";
 
@@ -38,15 +39,21 @@ function TeacherCard({
                         type="button"
                         className={`favorite-button ${isFavorite ? "active" : ""}`}
                         onClick={onFavorite}
-                        aria-label="Add to favorites"
+                        aria-label={
+                            isFavorite
+                                ? "Remove from favorites"
+                                : "Add to favorites"
+                        }
+                        aria-pressed={isFavorite}
                     >
-                        ♡
+                        {isFavorite ? "♥" : "♡"}
                     </button>
                 </div>
 
                 <div className="teacher-details">
                     <p>
-                        <strong>Speaks:</strong> {teacher.languages?.join(", ")}
+                        <strong>Speaks:</strong>{" "}
+                        {teacher.languages?.join(", ")}
                     </p>
 
                     <p>
@@ -54,13 +61,16 @@ function TeacherCard({
                     </p>
 
                     <p>
-                        <strong>Conditions:</strong> {teacher.conditions}
+                        <strong>Conditions:</strong>{" "}
+                        {teacher.conditions?.join(" ")}
                     </p>
                 </div>
 
                 {isExpanded && (
                     <div className="teacher-expanded">
-                        <p className="teacher-experience">{teacher.experience}</p>
+                        <p className="teacher-experience">
+                            {teacher.experience}
+                        </p>
 
                         <div className="teacher-reviews">
                             {teacher.reviews?.map((review, index) => (
@@ -71,9 +81,10 @@ function TeacherCard({
                                 </div>
                             ))}
 
-                            {(!teacher.reviews || teacher.reviews.length === 0) && (
-                                <p>No reviews yet.</p>
-                            )}
+                            {(!teacher.reviews ||
+                                teacher.reviews.length === 0) && (
+                                    <p>No reviews yet.</p>
+                                )}
                         </div>
                     </div>
                 )}
@@ -82,6 +93,7 @@ function TeacherCard({
                     type="button"
                     className="read-more-button"
                     onClick={() => setIsExpanded((prev) => !prev)}
+                    aria-expanded={isExpanded}
                 >
                     {isExpanded ? "Read less" : "Read more"}
                 </button>

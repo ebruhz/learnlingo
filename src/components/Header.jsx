@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
@@ -32,15 +33,9 @@ function Header() {
             <header className="site-header">
                 <div className="header-container">
                     <Link to="/" className="logo">
-                        <img src={ukraineIcon} alt="Ukraine" />
+                        <img src={ukraineIcon} alt="" />
                         <span>LearnLingo</span>
                     </Link>
-
-                    <nav className="main-nav">
-                        <Link to="/">Home</Link>
-                        <Link to="/teachers">Teachers</Link>
-                        {user && <Link to="/favorites">Favorites</Link>}
-                    </nav>
 
                     <div className="header-actions">
                         {user ? (
@@ -50,6 +45,7 @@ function Header() {
                                 </span>
 
                                 <button
+                                    type="button"
                                     className="login-button"
                                     onClick={handleLogout}
                                 >
@@ -59,6 +55,7 @@ function Header() {
                         ) : (
                             <>
                                 <button
+                                    type="button"
                                     className="login-button"
                                     onClick={() => openModal("login")}
                                 >
@@ -67,6 +64,7 @@ function Header() {
                                 </button>
 
                                 <button
+                                    type="button"
                                     className="registration-button"
                                     onClick={() => openModal("register")}
                                 >
@@ -75,6 +73,12 @@ function Header() {
                             </>
                         )}
                     </div>
+
+                    <nav className="main-nav">
+                        <Link to="/">Home</Link>
+                        <Link to="/teachers">Teachers</Link>
+                        {user && <Link to="/favorites">Favorites</Link>}
+                    </nav>
                 </div>
             </header>
 

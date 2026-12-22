@@ -1,23 +1,19 @@
+
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
+import { saveTrialRequest } from "../services/trialService";
 import "./TrialLessonModal.css";
 
 const schema = yup.object({
     reason: yup.string().required("Please select a reason"),
-
-    name: yup
-        .string()
-        .trim()
-        .required("Name is required"),
-
+    name: yup.string().trim().required("Name is required"),
     email: yup
         .string()
         .trim()
         .email("Enter a valid email")
         .required("Email is required"),
-
     phone: yup
         .string()
         .trim()
@@ -54,14 +50,15 @@ function TrialLessonModal({ teacher, onClose }) {
         };
     }, [onClose]);
 
-    function onSubmit(data) {
-        console.log("Trial lesson request:", {
-            ...data,
-            teacher: `${teacher.name} ${teacher.surname}`,
-        });
-
-        alert("Your trial lesson request has been submitted!");
-        onClose();
+    async function onSubmit(data) {
+        try {
+            await saveTrialRequest(data, teacher);
+            alert("Your trial lesson request has been submitted!");
+            onClose();
+        } catch (error) {
+            console.error("Failed to submit trial lesson request:", error);
+            alert("Something went wrong. Please try again.");
+        }
     }
 
     const reasons = [
