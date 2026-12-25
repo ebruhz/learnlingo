@@ -1,42 +1,61 @@
+# <div align="center">LearnLingo 🌍</div>
 
-# LearnLingo
+<div align="center">
 
-LearnLingo is a language learning platform that helps students find and connect with professional language tutors. Users can explore teachers, filter them according to their preferences, save favorites, and book trial lessons.
+### Your journey to a new language starts here!
 
-## Live Demo
+An interactive language-learning platform where students can discover teachers, explore profiles, save favorites, and book trial lessons.
 
-[Visit LearnLingo](https://learnlingo-mr0g.netlify.app)
+<br/>
 
-## Features
+<a href="https://learnlingo-mr0g.netlify.app">
+  <img src="https://img.shields.io/badge/🚀_Live_Demo-Visit_LearnLingo-F4C550?style=for-the-badge" alt="Live Demo"/>
+</a>
+<a href="https://github.com/ebruhz/learnlingo">
+  <img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github" alt="GitHub"/>
+</a>
 
-- Browse language teachers.
-- Filter teachers by language, student level, and hourly price.
-- Load teachers with pagination.
-- Register and log in using Firebase Authentication.
-- Email verification for new accounts.
-- Add and remove teachers from favorites.
-- Save favorites separately for each user.
-- View favorite teachers on a dedicated page.
-- Expand teacher cards to read detailed information and student reviews.
-- Book trial lessons through a validated form.
-- Save trial lesson requests to Firebase Realtime Database.
-- Responsive design for desktop, tablet, and mobile devices.
+</div>
 
-## Technologies
+---
 
-- React
-- Vite
-- JavaScript (ES6+)
-- React Router
-- Firebase Authentication
-- Firebase Realtime Database
-- React Hook Form
-- Yup
-- CSS
-- Git and GitHub
-- Netlify
+## ✨ About The Project
 
-## Getting Started
+**LearnLingo** is a responsive language-learning platform designed to help students find the right language teacher for their learning goals.
+
+The application provides an intuitive experience for discovering teachers, exploring their qualifications, managing favorite profiles, and booking trial lessons.
+
+## 🚀 Features
+
+| Feature | Description |
+|---|---|
+| 👩‍🏫 Teacher Catalog | Browse language teachers and their profiles. |
+| 🔎 Filters | Filter teachers by language and student level. |
+| 📚 Load More | Load additional teachers dynamically. |
+| ⭐ Favorites | Save and manage favorite teachers. |
+| 🔐 Authentication | Register and log in with Firebase. |
+| 📖 Teacher Details | Explore experience, reviews, and lesson information. |
+| 📅 Trial Lessons | Submit a trial lesson booking request. |
+| 📱 Responsive Design | Optimized for desktop, tablet, and mobile. |
+
+## 🛠️ Tech Stack
+
+<div align="center">
+
+<img src="https://skillicons.dev/icons?i=html,css,js,react,vite,firebase,git,github" alt="Tech Stack" />
+
+<br/><br/>
+
+![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat&logo=firebase&logoColor=black)
+![React Router](https://img.shields.io/badge/React_Router-CA4245?style=flat&logo=reactrouter&logoColor=white)
+![React Hook Form](https://img.shields.io/badge/React_Hook_Form-EC5990?style=flat&logo=reacthookform&logoColor=white)
+![Yup](https://img.shields.io/badge/Yup-4B8BBE?style=flat)
+
+</div>
+
+## ⚙️ Getting Started
 
 ### 1. Clone the repository
 
@@ -44,7 +63,7 @@ LearnLingo is a language learning platform that helps students find and connect 
 git clone https://github.com/ebruhz/learnlingo.git
 ```
 
-### 2. Navigate to the project folder
+### 2. Navigate to the project directory
 
 ```bash
 cd learnlingo
@@ -56,9 +75,9 @@ cd learnlingo
 npm install
 ```
 
-### 4. Configure environment variables
+### 4. Configure Firebase
 
-Create a `.env` file in the project root and add your Firebase configuration:
+Create a `.env` file in the root directory and add your Firebase configuration:
 
 ```env
 VITE_FIREBASE_API_KEY=your_api_key
@@ -82,16 +101,35 @@ npm run dev
 npm run build
 ```
 
-## Project Links
+## 🌐 Project Links
 
-- **Live Demo:** https://learnlingo-mr0g.netlify.app
-- **GitHub Repository:** https://github.com/ebruhz/learnlingo
-- **Figma Design:** Add your Figma design link here.
-- **Technical Task:** [GoIT Technical Requirements](https://docs.google.com/document/d/1Nx8eEc3_2aFd9eedrGW-WxQBF1IQLXp-THqyOdEPLdc/edit?tab=t.0)
+<div align="center">
 
-## Author
+| Resource | Link |
+|---|---|
+| 🌍 Live Application | [LearnLingo](https://learnlingo-mr0g.netlify.app) |
+| 💻 Source Code | [GitHub Repository](https://github.com/ebruhz/learnlingo) |
+| 🎨 Design | [Figma Design](FIGMA_LINK) |
 
-Developed by **Ebru Hızlı** as part of the GoIT Full Stack Developer course.
+</div>
 
-- **GitHub:** [@ebruhz](https://github.com/ebruhz)
-- **LinkedIn:** [Ebru Hızlı](https://www.linkedin.com/in/ebru-h%C4%B1zl%C4%B1/)
+## 👩‍💻 Developer
+
+<div align="center">
+
+### Ebru Hızlı
+
+Frontend Developer | React Developer
+
+<a href="https://github.com/ebruhz">
+  <img src="https://img.shields.io/badge/GitHub-ebruhz-181717?style=for-the-badge&logo=github" alt="GitHub"/>
+</a>
+<a href="https://www.linkedin.com/in/ebru-h%C4%B1zl%C4%B1/">
+  <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin" alt="LinkedIn"/>
+</a>
+
+<br/><br/>
+
+*Built with ❤️ using React and Firebase.*
+
+</div>
